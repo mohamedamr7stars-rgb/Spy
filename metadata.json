@@ -1,0 +1,6 @@
+{
+  "name": "SPY, MAYBE?",
+  "description": "A real-time multiplayer social deduction party game designed for friends playing together with a shared main screen and private phones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

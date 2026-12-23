@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #05070b;
+    color: #eae6df;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fogDriftA {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.05);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(4%, -2%, 0) scale(1.1);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.05);
+    opacity: 0.22;
+  }
+}
+
+@keyframes fogDriftB {
+  0% {
+    transform: translate3d(5%, 2%, 0) scale(1.08);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(-5%, -1%, 0) scale(1.14);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(5%, 2%, 0) scale(1.08);
+    opacity: 0.16;
+  }
+}
+
+@keyframes revealRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vignettePulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.fog-layer-a {
+  animation: fogDriftA 28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fog-layer-b {
+  animation: fogDriftB 36s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-reveal {
+  animation: revealRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vignette-pulse {
+  animation: vignettePulse 3.6s ease-in-out infinite;
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(234, 230, 223, 0.045) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Custom sleek dark range slider */
+input[type="range"].thriller-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(138, 148, 166, 0.28);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].thriller-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c43e49;
+  cursor: pointer;
+  border: 2px solid #eae6df;
+}
+
+input[type="range"].thriller-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c43e49;
+  cursor: pointer;
+  border: 2px solid #eae6df;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog-layer-a,
+  .fog-layer-b,
+  .animate-reveal,
+  .animate-vignette-pulse {
+    animation: none !important;
+  }
+}
